@@ -1,6 +1,10 @@
 import Image from "next/image";
+import * as Yup from "yup";
+import "peacetrue-yup/HelperText/type.Schema.setup"
 
+console.info('message:', Yup.string().label("别名").max(32).nullable().helperText('唯一的，字符数不大于 32，默认为姓名，人物重名时使用').helperText)
 export default function Home() {
+  console.info('_message:', Yup.string().label("别名").max(32).nullable().helperText('唯一的，字符数不大于 32，默认为姓名，人物重名时使用').helperText)
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
